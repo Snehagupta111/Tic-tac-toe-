@@ -1,0 +1,93 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background-color: #e0f7fa; /* light teal background */
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: #00796b;
+}
+
+#turn-display {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #004d40;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    background-color: #b2dfdb; /* board background */
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.box {
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+    cursor: pointer;
+    border: 2px solid #004d40;
+    background-color: #e0f2f1;
+    transition: background-color 0.3s, transform 0.2s, color 0.3s;
+    border-radius: 10px;
+}
+
+.box:hover:not(:disabled) {
+    background-color: #80cbc4;
+    transform: scale(1.05);
+}
+
+.box:disabled {
+    cursor: not-allowed;
+}
+
+.box.winner {
+    background-color: #ffd54f; /* highlight winning boxes in yellow */
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.box.x {
+    color: #d32f2f; /* red for X */
+}
+
+.box.o {
+    color: #1976d2; /* blue for O */
+}
+
+#new-btn, #return {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #00796b;
+    color: white;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#new-btn:hover, #return:hover {
+    background-color: #004d40;
+    transform: scale(1.05);
+}
+
+.message {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #004d40;
+}
+
+.hide {
+    display: none;
+}
